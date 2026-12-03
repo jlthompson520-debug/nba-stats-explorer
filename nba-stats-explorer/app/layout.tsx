@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import './globals.css';
 import './dashboard.css';
 import Sidebar from '../components/Sidebar';
@@ -16,7 +17,12 @@ export default function RootLayout({
       <body>
         <div className="shell">
           <Sidebar />
-          <main className="content">{children}</main>
+          <main className="content">
+            {/* Pages that read the URL (like /players/[id]) load inside this. */}
+            <Suspense fallback={<div className="card state">Loading…</div>}>
+              {children}
+            </Suspense>
+          </main>
         </div>
       </body>
     </html>
