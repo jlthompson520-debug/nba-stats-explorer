@@ -15,6 +15,9 @@ export default function PlayersPage() {
   const [team, setTeam] = useState('');
   const [conference, setConference] = useState('');
   const [q, setQ] = useState('');
+  const [minPpg, setMinPpg] = useState('');
+  const [minApg, setMinApg] = useState('');
+  const [minRpg, setMinRpg] = useState('');
   const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -39,6 +42,10 @@ export default function PlayersPage() {
     const params = new URLSearchParams({ sort, order });
     if (team) params.set('team', team);
     if (q.trim()) params.set('q', q.trim());
+    // Minimum stat filters, handled by the API's WHERE clause.
+    if (minPpg !== '') params.set('minPpg', minPpg);
+    if (minApg !== '') params.set('minApg', minApg);
+    if (minRpg !== '') params.set('minRpg', minRpg);
 
     setLoading(true);
     setError('');
@@ -53,7 +60,40 @@ export default function PlayersPage() {
     }, 250); // short wait so typing doesn't send a request on every key
 
     return () => clearTimeout(timer);
-  }, [sort, order, team, q, ready]);
+  }, [sort, order, team, q, minPpg, minApg, minRpg, ready]);
+
+  const hasFilters = team || q || conference || minPpg || minApg || minRpg;
+
+  function clearFilters() {
+    setTeam('');
+    setQ('');
+    setConference('');
+    setMinPpg('');
+    setMinApg('');
+    setMinRpg('');
+  }
+
+  // Only allow empty or a non-negative number, like "20" or "7.5".
+  function minInput(label: string, value: string, set: (v: string) => void) {
+    return (
+      <label className="min-filter">
+        <span>Min {label}</span>
+        <input
+          className="input"
+          type="number"
+          min="0"
+          step="0.5"
+          inputMode="decimal"
+          placeholder="0"
+          value={value}
+          onChange={(e) => {
+            const v = e.target.value;
+            if (v === '' || Number(v) >= 0) set(v);
+          }}
+        />
+      </label>
+    );
+  }
 
   function changeSort(key: SortKey) {
     if (key === sort) {
@@ -127,6 +167,17 @@ export default function PlayersPage() {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="toolbar">
+          {minInput('PPG', minPpg, setMinPpg)}
+          {minInput('APG', minApg, setMinApg)}
+          {minInput('RPG', minRpg, setMinRpg)}
+          {hasFilters && (
+            <button className="btn clear-btn" onClick={clearFilters}>
+              Clear filters
+            </button>
+          )}
         </div>
 
         {error ? (
