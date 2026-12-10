@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NBA Stats Explorer
 
-## Getting Started
+A website for browsing 2025–26 NBA teams and players, built with Next.js and a PostgreSQL database hosted on Neon.
 
-First, run the development server:
+Team: Jack Thompson and Jacob McDermond
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Live site: https://nba-stats-explorer-livid.vercel.app/
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+GitHub: https://github.com/jlthompson520-debug/nba-stats-explorer
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Dashboard: the top scorer, passer and rebounder, and top-10 leaders in PPG, APG and RPG
+Players: search, team filter, East/West tabs, sortable columns and pages of 20
+Player page: averages, league rank, comparison to the league leader, and teammates
+Teams: all 30 teams by conference and division
 
-## Learn More
+## Tech
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16 (App Router pages and API routes)
+PostgreSQL on Neon
+React
+Deployed on Vercel
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Run it locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Requires Node.js 20 or newer.
 
-## Deploy on Vercel
+1. Clone the repo and open the inner `nba-stats-explorer` folder (the one with `package.json`).
+2. Install packages: npm install
+3. Create `.env.local` in that folder with one line: DATABASE_URL=<your Neon connection string>
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+4. Start the dev server and open http://localhost:3000: npm run dev
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## API routes
+
+Route: Returns 
+
+`/api/teams`: All 30 teams with division and conference 
+`/api/players`: Players; supports `sort` (ppg, apg, rpg, name), `order` (asc, desc), `team`, `q` (name search), `minPpg`, `minApg`, `minRpg`
+`/api/players/[id]`: One player 
+`/api/leaders`: Stat leaders
+
+## Project layout
+
+`app/`: pages (`page.tsx`, `players/`, `teams/`) and API routes (`api/`)
+`components/`: the sidebar
+`lib/`: the database connection, SQL queries and shared page helpers
+`sql/` and `scripts/`: the database schema and the data loader
